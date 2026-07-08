@@ -47,7 +47,7 @@ def noise_simulation(obstacles: gpd.GeoDataFrame, trees: gpd.GeoDataFrame, start
     """
     
    
-    source_noise_db = config.SOURCE_NOISE
+    source_noise_db = config.SOURCE_NOISE_DB
     standart_absorb_ratio = config.STANDART_ABSORB_RATIO
     tree_resolution  = config.TREE_RESOLUTION
     air_temperature = config.AIR_TEMPERATURE
@@ -55,6 +55,7 @@ def noise_simulation(obstacles: gpd.GeoDataFrame, trees: gpd.GeoDataFrame, start
     target_noise_d = config.DB_SIM_STEP
     reflection_n = config.REFLECTION_N
     dead_area_r = config.DEAD_AREA_R
+    source_noise_hz = config.SOURCE_NOISE_HZ
 
     noise = simulate_noise(
         source_points=start_p,
@@ -101,7 +102,7 @@ def processor(shows_point, obstacles, trees, label, output_path):
     Returns:
         None
     """
-    start_p = gpd.GeoDataFrame(data=[[90, 3000]],
+    start_p = gpd.GeoDataFrame(data=[[config.SOURCE_NOISE_DB, config.SOURCE_NOISE_HZ]],
                             geometry=shows_point,
                             columns=['source_noise_db', 'geometric_mean_freq_hz'], crs=4326)
     
@@ -115,13 +116,13 @@ if __name__ == '__main__':
     warnings.filterwarnings('ignore')
 
     noise_dict = {
-    'Primorsk' : ([Point(30.2372135, 59.9702136,)], 'Многофункциональная\nсобытийная площадка'), 
+    'Primorsk' : ([Point(30.2372135, 59.9702136)], 'Многофункциональная\nсобытийная площадка'), 
     'Lopuchin' : ([Point(30.3036651, 59.9761695)], 'Многофункциональная\nсобытийная площадка'),
     'Popov' : ([Point(30.3110580, 59.9676478)], 'Зона для проведения\nмероприятий и ярморок')
     }
     
     input_obstacles = 'data/petro_buildings.parquet'
-    input_trees = 'data/petro_trees.parquet'
+    input_trees = 'data/petro_trees_edit.parquet'
     obstacles = gpd.read_parquet(input_obstacles)
     trees = gpd.read_parquet(input_trees)
 
